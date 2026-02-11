@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Conversation {
+  id        String    @id @default(uuid())
+  messages  Message[]
+  createdAt DateTime  @default(now())
+}
+
+model Message {
+  id             String       @id @default(uuid())
+  role           String
+  content        String
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+}
+
+model Order {
+  id     String @id
+  status String
+}
+
+model Payment {
+  id     String @id
+  status String
+  amount Int
+}
+
+model Faq {
+  id        String   @id @default(uuid())
+  question  String
+  answer    String
+  tags      String[]
+  createdAt DateTime @default(now())
+}
